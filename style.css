@@ -1,6 +1,6 @@
 body {
   font-family: "Segoe UI", system-ui, sans-serif;
-  background: #0E2841;
+  background: #4A9FE0;
   color: #0E2841;
   min-height: 100vh;
   margin: 0;
@@ -9,18 +9,119 @@ body {
   align-items: center;
 }
 
-.card {
+/* ---------- Sky and clouds ---------- */
+
+.sky {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: linear-gradient(to bottom, #3B8FD9, #BFE3FA);
+}
+
+.cloud {
+  position: absolute;
+  left: 0;
+  width: 200px;
+  height: 60px;
   background: white;
-  width: 320px;
-  padding: 40px;
+  border-radius: 999px;
+  animation: drift linear infinite;
+}
+
+.cloud::before,
+.cloud::after {
+  content: "";
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+}
+
+.cloud::before {
+  width: 90px;
+  height: 90px;
+  top: -45px;
+  left: 30px;
+}
+
+.cloud::after {
+  width: 120px;
+  height: 120px;
+  top: -65px;
+  right: 25px;
+}
+
+.c1 { top: 12%; scale: 1.2;  opacity: 0.95; animation-duration: 60s;  animation-delay: -10s; }
+.c2 { top: 28%; scale: 0.7;  opacity: 0.7;  animation-duration: 90s;  animation-delay: -50s; }
+.c3 { top: 62%; scale: 1;    opacity: 0.9;  animation-duration: 70s;  animation-delay: -30s; }
+.c4 { top: 80%; scale: 0.6;  opacity: 0.6;  animation-duration: 100s; animation-delay: -70s; }
+.c5 { top: 45%; scale: 0.85; opacity: 0.8;  animation-duration: 80s;  animation-delay: -5s; }
+
+@keyframes drift {
+  from { translate: -300px 0; }
+  to   { translate: 100vw 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cloud {
+    animation-play-state: paused;
+  }
+}
+
+/* ---------- Card ---------- */
+
+.card {
+  position: relative;
+  z-index: 1;
+  background: white;
+  width: 340px;
+  padding: 32px;
   border-radius: 20px;
   text-align: center;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 10px 30px rgba(14, 40, 65, 0.2);
   transition: opacity 0.3s;
 }
 
 .card.loading {
   opacity: 0.6;
+}
+
+.search {
+  position: relative;
+  margin-bottom: 24px;
+}
+
+.search-icon {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #6B7280;
+  pointer-events: none;
+}
+
+input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 14px 16px 14px 44px;
+  border: 1px solid #D0D5DD;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 15px;
+  color: #0E2841;
+}
+
+input:focus {
+  outline: 2px solid #1D4373;
+  border-color: transparent;
+}
+
+.empty {
+  color: #6B7280;
+  margin-bottom: 16px;
+}
+
+.empty p {
+  margin: 0;
 }
 
 h1 {
@@ -31,7 +132,7 @@ h1 {
 
 .icon {
   font-size: 56px;
-  margin: 16px 0 0;
+  margin: 12px 0 0;
 }
 
 #temp {
@@ -54,28 +155,19 @@ h1 {
 #message {
   font-size: 13px;
   color: #6B7280;
-  margin: 0 0 24px;
+  margin: 0 0 16px;
+}
+
+#message:empty {
+  display: none;
 }
 
 #message.error {
   color: #B42318;
 }
 
-button {
-  background: #0E2841;
-  color: white;
-  border: none;
-  padding: 12px 24px;
-  border-radius: 999px;
-  font-size: 16px;
-  cursor: pointer;
-}
-
-button:hover {
-  background: #1D4373;
-}
-
-button:disabled {
-  opacity: 0.5;
-  cursor: wait;
+.credit {
+  font-size: 12px;
+  color: #9CA3AF;
+  margin: 0;
 }

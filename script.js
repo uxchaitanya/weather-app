@@ -1,5 +1,8 @@
 const card = document.getElementById("card");
-const btn = document.getElementById("btn");
+const cityInput = document.getElementById("city");
+const empty = document.getElementById("empty");
+const result = document.getElementById("result");
+const place = document.getElementById("place");
 const icon = document.getElementById("icon");
 const temp = document.getElementById("temp");
 const desc = document.getElementById("desc");
@@ -16,33 +19,59 @@ function describeWeather(code) {
   return ["⛈️", "Thunderstorm"];
 }
 
+function showMessage(text, isError) {
+  message.textContent = text;
+  message.classList.toggle("error", isError);
+}
+
 async function getWeather() {
-  message.textContent = "Loading...";
-  message.classList.remove("error");
+  const city = cityInput.value.trim();
+
+  if (city === "") {
+    showMessage("Please type a city name.", true);
+    return;
+  }
+
+  showMessage("Loading...", false);
   card.classList.add("loading");
-  btn.disabled = true;
+  cityInput.readOnly = true;
 
   try {
-    const response = await fetch("https://api.open-meteo.com/v1/forecast?latitude=53.33&longitude=-6.25&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m");
-    const data = await response.json();
-    const current = data.current;
-    const weather = describeWeather(current.weather_code);
+    // API 1: city name → coordinates
+    const geoResponse = await fetch("https://geocoding-api.open-meteo.com/v1/search?name=" + encodeURIComponent(city) + "&count=1");
+    const geoData = await geoResponse.json();
 
-    icon.textContent = weather[0];
-    temp.textContent = Math.round(current.temperature_2m) + "°C";
-    desc.textContent = weather[1];
-    details.textContent = "Feels like " + Math.round(current.apparent_temperature) + "°C · Wind " + Math.round(current.wind_speed_10m) + " km/h";
+    if (!geoData.results) {
+      showMessage("City not found. Check the spelling.", true);
+    } else {
+      const cityData = geoData.results[0];
 
-    const time = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-    message.textContent = "Updated at " + time;
+      // API 2: coordinates → weather
+      const weatherResponse = await fetch("https://api.open-meteo.com/v1/forecast?latitude=" + cityData.latitude + "&longitude=" + cityData.longitude + "&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m");
+      const weatherData = await weatherResponse.json();
+      const current = weatherData.current;
+      const weather = describeWeather(current.weather_code);
+
+      place.textContent = cityData.name + ", " + cityData.country;
+      icon.textContent = weather[0];
+      temp.textContent = Math.round(current.temperature_2m) + "°C";
+      desc.textContent = weather[1];
+      details.textContent = "Feels like " + Math.round(current.apparent_temperature) + "°C · Wind " + Math.round(current.wind_speed_10m) + " km/h";
+
+      empty.hidden = true;
+      result.hidden = false;
+
+      const time = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      showMessage("Updated at " + time, false);
+    }
   } catch (error) {
-    message.textContent = "Couldn't load the weather. Try again.";
-    message.classList.add("error");
+    showMessage("Couldn't load the weather. Try again.", true);
   }
 
   card.classList.remove("loading");
-  btn.disabled = false;
+  cityInput.readOnly = false;
 }
 
-btn.addEventListener("click", getWeather);
-getWeather();
+cityInput.addEventListener("keydown", function (event) {
+  if (event.key === "Enter") getWeather();
+});

@@ -6,14 +6,38 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <div class="sky" aria-hidden="true">
+    <div class="cloud c1"></div>
+    <div class="cloud c2"></div>
+    <div class="cloud c3"></div>
+    <div class="cloud c4"></div>
+    <div class="cloud c5"></div>
+  </div>
+
   <main class="card" id="card">
-    <h1>Weather in Dublin</h1>
-    <p id="icon" class="icon">🌤️</p>
-    <p id="temp">--</p>
-    <p id="desc"></p>
-    <p id="details"></p>
+    <div id="empty" class="empty">
+      <p class="icon">🌤️</p>
+      <p>Type a city and press Enter to see its weather.</p>
+    </div>
+
+    <div id="result" hidden>
+      <h1 id="place"></h1>
+      <p id="icon" class="icon"></p>
+      <p id="temp"></p>
+      <p id="desc"></p>
+      <p id="details"></p>
+    </div>
+
+    <div class="search">
+      <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"></circle>
+        <line x1="16.5" y1="16.5" x2="21" y2="21"></line>
+      </svg>
+      <input id="city" type="search" placeholder="Search a city and press Enter" enterkeyhint="search">
+    </div>
+
     <p id="message"></p>
-    <button id="btn">Refresh</button>
+    <p class="credit">Weather data by Open-Meteo</p>
   </main>
   <script src="script.js"></script>
 </body>
