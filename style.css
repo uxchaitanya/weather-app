@@ -9,7 +9,7 @@ body {
   align-items: center;
 }
 
-/* ---------- Sky and clouds ---------- */
+/* ---------- Sky (day) ---------- */
 
 .sky {
   position: fixed;
@@ -17,6 +17,48 @@ body {
   overflow: hidden;
   background: linear-gradient(to bottom, #3B8FD9, #BFE3FA);
 }
+
+/* ---------- Night layers (hidden during the day) ---------- */
+
+.night-sky {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, #070F24, #1B2D5A);
+  opacity: 0;
+  transition: opacity 1.5s ease;
+}
+
+.stars {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1.5s ease;
+  background-image:
+    radial-gradient(2px 2px at 8% 12%, white, transparent),
+    radial-gradient(1.5px 1.5px at 22% 30%, white, transparent),
+    radial-gradient(2px 2px at 35% 8%, white, transparent),
+    radial-gradient(1px 1px at 48% 22%, white, transparent),
+    radial-gradient(2px 2px at 63% 14%, white, transparent),
+    radial-gradient(1.5px 1.5px at 77% 35%, white, transparent),
+    radial-gradient(2px 2px at 90% 10%, white, transparent),
+    radial-gradient(1px 1px at 15% 55%, white, transparent),
+    radial-gradient(1.5px 1.5px at 85% 60%, white, transparent),
+    radial-gradient(1px 1px at 55% 45%, white, transparent);
+}
+
+.stars-2 {
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 40%, white, transparent),
+    radial-gradient(1px 1px at 28% 15%, white, transparent),
+    radial-gradient(2px 2px at 42% 33%, white, transparent),
+    radial-gradient(1px 1px at 70% 5%, white, transparent),
+    radial-gradient(1.5px 1.5px at 95% 28%, white, transparent),
+    radial-gradient(1px 1px at 5% 75%, white, transparent),
+    radial-gradient(1.5px 1.5px at 92% 82%, white, transparent),
+    radial-gradient(1px 1px at 68% 70%, white, transparent);
+}
+
+/* ---------- Clouds ---------- */
 
 .cloud {
   position: absolute;
@@ -26,6 +68,7 @@ body {
   background: white;
   border-radius: 999px;
   animation: drift linear infinite;
+  transition: filter 1.5s ease;
 }
 
 .cloud::before,
@@ -61,8 +104,34 @@ body {
   to   { translate: 100vw 0; }
 }
 
+@keyframes twinkle {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.4; }
+}
+
+/* ---------- Night mode: one class switches everything ---------- */
+
+body.night .night-sky {
+  opacity: 1;
+}
+
+body.night .stars {
+  opacity: 1;
+  animation: twinkle 3s ease-in-out infinite;
+}
+
+body.night .stars-2 {
+  animation-duration: 4.5s;
+  animation-delay: -2s;
+}
+
+body.night .cloud {
+  filter: brightness(0.45);
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .cloud {
+  .cloud,
+  body.night .stars {
     animation-play-state: paused;
   }
 }
@@ -74,6 +143,8 @@ body {
   z-index: 1;
   background: white;
   width: 340px;
+  max-width: calc(100% - 32px);
+  box-sizing: border-box;
   padding: 32px;
   border-radius: 20px;
   text-align: center;
