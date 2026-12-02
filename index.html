@@ -30,6 +30,7 @@
       <p id="temp"></p>
       <p id="desc"></p>
       <p id="details"></p>
+      <ul id="forecast" class="forecast" aria-label="Next 6 days"></ul>
     </div>
 
     <div class="search">
@@ -37,7 +38,9 @@
         <circle cx="11" cy="11" r="7"></circle>
         <line x1="16.5" y1="16.5" x2="21" y2="21"></line>
       </svg>
-      <input id="city" type="search" placeholder="Search a city and press Enter" enterkeyhint="search">
+      <input id="city" type="search" placeholder="Search a city and press Enter" enterkeyhint="search"
+             autocomplete="off" role="combobox" aria-expanded="false" aria-controls="suggestions" aria-autocomplete="list">
+      <ul id="suggestions" class="suggestions" role="listbox" hidden></ul>
     </div>
 
     <p id="message"></p>
